@@ -1,0 +1,1 @@
+"""AIFA drug shortage API."""

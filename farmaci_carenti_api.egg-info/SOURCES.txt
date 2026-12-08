@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/config.py
+app/database.py
+app/main.py
+app/models.py
+app/parser.py
+app/scraper.py
+app/services.py
+farmaci_carenti_api.egg-info/PKG-INFO
+farmaci_carenti_api.egg-info/SOURCES.txt
+farmaci_carenti_api.egg-info/dependency_links.txt
+farmaci_carenti_api.egg-info/requires.txt
+farmaci_carenti_api.egg-info/top_level.txt
+tests/test_parser.py
+tests/test_services.py

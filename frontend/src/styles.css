@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme { --color-sky-700: #08769b; --color-sky-800: #075d7a; }
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+}
+
+@layer components {
+  .hero { background: radial-gradient(circle at top, #e0f5fc 0%, #f8fafc 55%, #f8fafc 100%); }
+  .eyebrow { @apply text-sm font-extrabold uppercase tracking-[0.16em] text-sky-800; }
+  .nav-link { @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-slate-600 hover:bg-sky-50 hover:text-sky-800; }
+  .nav-link-active { @apply bg-sky-100 text-sky-900; }
+  .search-box { @apply flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-left shadow-lg ring-1 ring-sky-200 transition focus-within:ring-4 focus-within:ring-sky-200; }
+  .search-box input { @apply min-w-0 flex-1 border-0 bg-transparent text-lg text-slate-900 outline-none placeholder:text-slate-400; }
+  .button-primary { @apply inline-flex items-center gap-2 rounded-xl bg-sky-700 px-5 py-3 font-bold text-white shadow-sm hover:bg-sky-800; }
+  .button-secondary { @apply inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-bold text-slate-700 hover:bg-slate-50; }
+  .status-badge { @apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold; }
+  .status-active { @apply bg-orange-100 text-orange-900; }
+  .status-resolved { @apply bg-emerald-100 text-emerald-900; }
+  .drug-card { @apply relative overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-sky-300; }
+  .card-accent { @apply absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange-500 to-red-500; }
+  .card-facts { @apply grid gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm; }
+  .card-facts div { @apply grid gap-0.5; }
+  .card-facts span { @apply text-xs font-bold uppercase tracking-wide text-slate-500; }
+  .card-facts strong { @apply leading-5 text-slate-800; }
+  .reason-panel { @apply mt-4 flex gap-3 rounded-xl p-3 text-slate-900; }
+  .reason-compact { @apply mt-0 items-center py-2.5; }
+  .reason-icon { @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg; }
+  .reason-label { @apply text-xs font-extrabold uppercase tracking-wide opacity-70; }
+  .reason-red { @apply bg-red-50 text-red-950; }
+  .reason-red .reason-icon { @apply bg-red-100 text-red-700; }
+  .reason-orange { @apply bg-orange-50 text-orange-950; }
+  .reason-orange .reason-icon { @apply bg-orange-100 text-orange-700; }
+  .reason-purple { @apply bg-violet-50 text-violet-950; }
+  .reason-purple .reason-icon { @apply bg-violet-100 text-violet-700; }
+  .reason-blue { @apply bg-sky-50 text-sky-950; }
+  .reason-blue .reason-icon { @apply bg-sky-100 text-sky-700; }
+  .reason-slate { @apply bg-slate-100 text-slate-900; }
+  .reason-slate .reason-icon { @apply bg-slate-200 text-slate-700; }
+  .timeline { @apply relative ml-2 border-l-2 border-sky-100 pl-7; }
+  .timeline-item { @apply relative pb-6 last:pb-0; }
+  .timeline-dot { @apply absolute -left-[36px] top-6 h-4 w-4 rounded-full ring-4 ring-white; }
+}

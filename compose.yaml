@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: sqlite:////data/shortages.db
+    volumes:
+      - aifa_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "app.periodic_sync"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: sqlite:////data/shortages.db
+      SYNC_INTERVAL_SECONDS: "43200"
+    volumes:
+      - aifa_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  aifa_data:
